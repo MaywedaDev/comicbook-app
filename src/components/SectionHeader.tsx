@@ -1,6 +1,5 @@
 import React from 'react';
-import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
-import { useTheme } from '../theme/ThemeContext';
+import { View, Text, TouchableOpacity } from 'react-native';
 
 interface SectionHeaderProps {
   title: string;
@@ -9,37 +8,14 @@ interface SectionHeaderProps {
 }
 
 export function SectionHeader({ title, onSeeAll, showSeeAll = false }: SectionHeaderProps) {
-  const { colors } = useTheme();
-
   return (
-    <View style={styles.container}>
-      <Text style={[styles.title, { color: colors.textPrimary }]}>{title}</Text>
+    <View className="flex-row justify-between items-center px-lg pt-xxl pb-md">
+      <Text className="text-[14px] font-extrabold tracking-[1.2px] uppercase text-textPrimary">{title}</Text>
       {showSeeAll && (
         <TouchableOpacity onPress={onSeeAll}>
-          <Text style={[styles.seeAll, { color: colors.accentPrimary }]}>See All</Text>
+          <Text className="text-[13px] font-semibold text-accentPrimary">See All</Text>
         </TouchableOpacity>
       )}
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    paddingHorizontal: 16,
-    paddingTop: 24,
-    paddingBottom: 12,
-  },
-  title: {
-    fontSize: 14,
-    fontWeight: '800',
-    letterSpacing: 1.2,
-    textTransform: 'uppercase',
-  },
-  seeAll: {
-    fontSize: 13,
-    fontWeight: '600',
-  },
-});

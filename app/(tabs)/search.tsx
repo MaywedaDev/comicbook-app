@@ -1,10 +1,8 @@
 import React, { useState } from 'react';
 import {
   View,
-  Text,
   ScrollView,
   FlatList,
-  StyleSheet,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
@@ -27,10 +25,10 @@ export default function SearchScreen() {
   };
 
   return (
-    <SafeAreaView style={[styles.container, { backgroundColor: colors.bgPrimary }]} edges={['top']}>
+    <SafeAreaView className="flex-1 bg-bgPrimary" edges={['top']}>
       <ScrollView showsVerticalScrollIndicator={false}>
         {/* Search Bar */}
-        <View style={styles.searchSection}>
+        <View className="pt-lg">
           <SearchBar
             value={searchQuery}
             onChangeText={setSearchQuery}
@@ -40,7 +38,7 @@ export default function SearchScreen() {
 
         {/* Explore by Genre */}
         <SectionHeader title="Explore by Genre" />
-        <View style={styles.chipContainer}>
+        <View className="flex-row flex-wrap px-lg">
           {genreFilters.map((genre) => (
             <GenreChip
               key={genre}
@@ -70,7 +68,7 @@ export default function SearchScreen() {
           data={recommendedComics}
           keyExtractor={(item) => item.id}
           showsHorizontalScrollIndicator={false}
-          contentContainerStyle={styles.shelfContent}
+          contentContainerStyle={{ paddingHorizontal: 16 }}
           renderItem={({ item }) => (
             <ComicCoverCard
               title={item.title}
@@ -86,20 +84,3 @@ export default function SearchScreen() {
     </SafeAreaView>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-  searchSection: {
-    paddingTop: 16,
-  },
-  chipContainer: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    paddingHorizontal: 16,
-  },
-  shelfContent: {
-    paddingHorizontal: 16,
-  },
-});

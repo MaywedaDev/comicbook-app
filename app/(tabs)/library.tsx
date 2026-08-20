@@ -3,8 +3,6 @@ import {
   View,
   Text,
   ScrollView,
-  FlatList,
-  StyleSheet,
   TouchableOpacity,
   Dimensions,
   Image,
@@ -51,9 +49,9 @@ export default function LibraryScreen() {
   const activeReading = continueReadingItems[2]; // Blue Lock at 65%
 
   return (
-    <SafeAreaView style={[styles.container, { backgroundColor: colors.bgPrimary }]} edges={['top']}>
+    <SafeAreaView className="flex-1 bg-bgPrimary" edges={['top']}>
       {/* Header */}
-      <View style={styles.header}>
+      <View className="flex-row justify-between items-center px-lg py-md">
         <KomikLogo title="MY LIBRARY" />
         <TouchableOpacity>
           <Ionicons name="search-outline" size={24} color={colors.textPrimary} />
@@ -68,27 +66,23 @@ export default function LibraryScreen() {
         <ScrollView
           horizontal
           showsHorizontalScrollIndicator={false}
-          contentContainerStyle={styles.filterContainer}
+          contentContainerStyle={{ paddingHorizontal: 16, paddingVertical: 12, gap: 8 }}
         >
           {filterTabs.map((tab) => (
             <TouchableOpacity
               key={tab.key}
               onPress={() => setActiveFilter(tab.key)}
-              style={[
-                styles.filterTab,
-                {
-                  backgroundColor: activeFilter === tab.key ? colors.accentPrimary : 'transparent',
-                  borderColor: activeFilter === tab.key ? colors.accentPrimary : colors.borderDefault,
-                },
-              ]}
+              style={{
+                backgroundColor: activeFilter === tab.key ? colors.accentPrimary : 'transparent',
+                borderColor: activeFilter === tab.key ? colors.accentPrimary : colors.borderDefault,
+              }}
+              className="rounded-full border-[1.5px] px-[16px] py-[8px] mr-[8px]"
             >
               <Text
-                style={[
-                  styles.filterTabText,
-                  {
-                    color: activeFilter === tab.key ? '#FFFFFF' : colors.textPrimary,
-                  },
-                ]}
+                style={{
+                  color: activeFilter === tab.key ? '#FFFFFF' : colors.textPrimary,
+                }}
+                className="text-[12px] font-bold tracking-[0.5px]"
               >
                 {tab.label}
               </Text>
@@ -98,29 +92,29 @@ export default function LibraryScreen() {
 
         {/* Active Reading Card */}
         {activeReading && (
-          <View style={[styles.activeCard, { borderColor: colors.borderDefault }]}>
-            <Image source={{ uri: activeReading.coverUrl }} style={styles.activeCardImage} />
-            <View style={styles.activeCardContent}>
-              <Text style={[styles.activeCardTitle, { color: colors.textPrimary }]} numberOfLines={1}>
+          <View className="flex-row items-center mx-lg mb-lg py-[10px] px-md border border-borderDefault rounded-[14px]">
+            <Image source={{ uri: activeReading.coverUrl }} className="w-[44px] h-[44px] rounded-[10px] bg-[#2A2A2A]" />
+            <View className="flex-1 ml-md">
+              <Text className="text-[13px] font-semibold text-textPrimary" numberOfLines={1}>
                 {activeReading.title} · Chapter {activeReading.currentChapter}
               </Text>
-              <View style={styles.activeCardProgressRow}>
-                <View style={[styles.progressTrack, { backgroundColor: colors.bgSurfaceRaised }]}>
-                  <View style={[styles.progressFill, { width: `${activeReading.progress}%` }]} />
+              <View className="flex-row items-center mt-[6px] gap-[8px]">
+                <View className="flex-1 h-[4px] rounded-[2px] overflow-hidden bg-bgSurfaceRaised">
+                  <View style={{ width: `${activeReading.progress}%` }} className="h-full bg-accentPrimary rounded-[2px]" />
                 </View>
-                <Text style={[styles.progressText, { color: colors.accentPrimary }]}>
+                <Text className="text-[12px] font-bold text-accentPrimary">
                   {activeReading.progress}%
                 </Text>
               </View>
             </View>
-            <TouchableOpacity style={styles.pauseButton}>
+            <TouchableOpacity className="ml-sm">
               <Ionicons name="pause-circle-outline" size={28} color={colors.textSecondary} />
             </TouchableOpacity>
           </View>
         )}
 
         {/* Library Grid */}
-        <View style={styles.gridContainer}>
+        <View className="flex-row flex-wrap px-lg gap-[12px]">
           {libraryComics.map((comic) => (
             <ComicCoverCard
               key={comic.id}
@@ -139,87 +133,3 @@ export default function LibraryScreen() {
     </SafeAreaView>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-  header: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    paddingHorizontal: 16,
-    paddingVertical: 12,
-  },
-  filterContainer: {
-    paddingHorizontal: 16,
-    paddingVertical: 12,
-    gap: 8,
-  },
-  filterTab: {
-    borderRadius: 999,
-    borderWidth: 1.5,
-    paddingHorizontal: 16,
-    paddingVertical: 8,
-    marginRight: 8,
-  },
-  filterTabText: {
-    fontSize: 12,
-    fontWeight: '700',
-    letterSpacing: 0.5,
-  },
-  activeCard: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginHorizontal: 16,
-    marginBottom: 16,
-    paddingVertical: 10,
-    paddingHorizontal: 12,
-    borderWidth: 1,
-    borderRadius: 14,
-  },
-  activeCardImage: {
-    width: 44,
-    height: 44,
-    borderRadius: 10,
-    backgroundColor: '#2A2A2A',
-  },
-  activeCardContent: {
-    flex: 1,
-    marginLeft: 12,
-  },
-  activeCardTitle: {
-    fontSize: 13,
-    fontWeight: '600',
-  },
-  activeCardProgressRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginTop: 6,
-    gap: 8,
-  },
-  progressTrack: {
-    flex: 1,
-    height: 4,
-    borderRadius: 2,
-    overflow: 'hidden',
-  },
-  progressFill: {
-    height: '100%',
-    backgroundColor: '#FF6A1A',
-    borderRadius: 2,
-  },
-  progressText: {
-    fontSize: 12,
-    fontWeight: '700',
-  },
-  pauseButton: {
-    marginLeft: 8,
-  },
-  gridContainer: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    paddingHorizontal: 16,
-    gap: 12,
-  },
-});

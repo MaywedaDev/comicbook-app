@@ -1,5 +1,5 @@
 import React from 'react';
-import { Text, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Text, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 
 interface PrimaryButtonProps {
@@ -11,9 +11,9 @@ interface PrimaryButtonProps {
 
 export function PrimaryButton({ title, icon, onPress, style }: PrimaryButtonProps) {
   return (
-    <TouchableOpacity onPress={onPress} activeOpacity={0.8} style={[styles.button, style]}>
-      {icon && <Ionicons name={icon} size={18} color="#FFFFFF" style={styles.icon} />}
-      <Text style={styles.text}>{title}</Text>
+    <TouchableOpacity onPress={onPress} activeOpacity={0.8} style={style} className="bg-accentPrimary rounded-md py-[14px] px-xxl flex-row items-center justify-center">
+      {icon && <Ionicons name={icon} size={18} color="#FFFFFF" className="mr-sm" />}
+      <Text className="text-white text-[14px] font-bold tracking-[0.5px] uppercase">{title}</Text>
     </TouchableOpacity>
   );
 }
@@ -27,49 +27,9 @@ interface OutlineButtonProps {
 
 export function OutlineButton({ title, icon, onPress, style }: OutlineButtonProps) {
   return (
-    <TouchableOpacity onPress={onPress} activeOpacity={0.8} style={[styles.outlineButton, style]}>
-      {icon && <Ionicons name={icon} size={18} color="#FF6A1A" style={styles.icon} />}
-      <Text style={styles.outlineText}>{title}</Text>
+    <TouchableOpacity onPress={onPress} activeOpacity={0.8} style={style} className="border-2 border-accentPrimary rounded-md py-[14px] px-xxl flex-row items-center justify-center bg-transparent">
+      {icon && <Ionicons name={icon} size={18} color="#FF6A1A" className="mr-sm" />}
+      <Text className="text-accentPrimary text-[14px] font-bold tracking-[0.5px] uppercase">{title}</Text>
     </TouchableOpacity>
   );
 }
-
-const styles = StyleSheet.create({
-  button: {
-    backgroundColor: '#FF6A1A',
-    borderRadius: 12,
-    paddingVertical: 14,
-    paddingHorizontal: 24,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  icon: {
-    marginRight: 8,
-  },
-  text: {
-    color: '#FFFFFF',
-    fontSize: 14,
-    fontWeight: '700',
-    letterSpacing: 0.5,
-    textTransform: 'uppercase',
-  },
-  outlineButton: {
-    borderWidth: 2,
-    borderColor: '#FF6A1A',
-    borderRadius: 12,
-    paddingVertical: 14,
-    paddingHorizontal: 24,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: 'transparent',
-  },
-  outlineText: {
-    color: '#FF6A1A',
-    fontSize: 14,
-    fontWeight: '700',
-    letterSpacing: 0.5,
-    textTransform: 'uppercase',
-  },
-});

@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, TextInput, StyleSheet, TouchableOpacity } from 'react-native';
+import { View, TextInput, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../theme/ThemeContext';
 
@@ -14,10 +14,10 @@ export function SearchBar({ placeholder = 'Search manga, creators, publishers...
   const { colors } = useTheme();
 
   return (
-    <View style={[styles.container, { backgroundColor: colors.bgSurface, borderColor: colors.borderDefault }]}>
+    <View className="flex-row items-center border-[1.5px] rounded-[14px] px-[14px] py-[12px] mx-lg gap-[10px] bg-bgSurface border-borderDefault">
       <Ionicons name="search-outline" size={20} color={colors.textSecondary} />
       <TextInput
-        style={[styles.input, { color: colors.textPrimary }]}
+        className="flex-1 text-[15px] p-0 text-textPrimary"
         placeholder={placeholder}
         placeholderTextColor={colors.textSecondary}
         value={value}
@@ -31,21 +31,3 @@ export function SearchBar({ placeholder = 'Search manga, creators, publishers...
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    borderWidth: 1.5,
-    borderRadius: 14,
-    paddingHorizontal: 14,
-    paddingVertical: 12,
-    marginHorizontal: 16,
-    gap: 10,
-  },
-  input: {
-    flex: 1,
-    fontSize: 15,
-    padding: 0,
-  },
-});

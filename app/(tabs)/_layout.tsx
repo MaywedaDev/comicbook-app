@@ -1,13 +1,13 @@
 import React from 'react';
 import { Tabs } from 'expo-router';
-import { View, StyleSheet } from 'react-native';
+import { View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../../src/theme/ThemeContext';
 
 function TabBarIcon({ name, color, focused }: { name: React.ComponentProps<typeof Ionicons>['name']; color: string; focused: boolean }) {
   return (
-    <View style={styles.tabIconContainer}>
-      {focused && <View style={[styles.activeIndicator, { backgroundColor: color }]} />}
+    <View className="items-center justify-center">
+      {focused && <View style={{ backgroundColor: color }} className="w-[4px] h-[4px] rounded-[2px] mb-[2px]" />}
       <Ionicons name={name} size={24} color={color} />
     </View>
   );
@@ -42,7 +42,7 @@ export default function TabsLayout() {
         options={{
           title: 'Home',
           tabBarIcon: ({ color, focused }) => (
-            <TabBarIcon name={focused ? 'home' : 'home-outline'} color={color} focused={focused} />
+            <TabBarIcon name={focused ? 'home' : 'home-outline'} color={color as string} focused={focused} />
           ),
         }}
       />
@@ -51,7 +51,7 @@ export default function TabsLayout() {
         options={{
           title: 'Search',
           tabBarIcon: ({ color, focused }) => (
-            <TabBarIcon name={focused ? 'search' : 'search-outline'} color={color} focused={focused} />
+            <TabBarIcon name={focused ? 'search' : 'search-outline'} color={color as string} focused={focused} />
           ),
         }}
       />
@@ -60,7 +60,7 @@ export default function TabsLayout() {
         options={{
           title: 'Library',
           tabBarIcon: ({ color, focused }) => (
-            <TabBarIcon name={focused ? 'book' : 'book-outline'} color={color} focused={focused} />
+            <TabBarIcon name={focused ? 'book' : 'book-outline'} color={color as string} focused={focused} />
           ),
         }}
       />
@@ -69,23 +69,10 @@ export default function TabsLayout() {
         options={{
           title: 'Profile',
           tabBarIcon: ({ color, focused }) => (
-            <TabBarIcon name={focused ? 'person' : 'person-outline'} color={color} focused={focused} />
+            <TabBarIcon name={focused ? 'person' : 'person-outline'} color={color as string} focused={focused} />
           ),
         }}
       />
     </Tabs>
   );
 }
-
-const styles = StyleSheet.create({
-  tabIconContainer: {
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  activeIndicator: {
-    width: 4,
-    height: 4,
-    borderRadius: 2,
-    marginBottom: 2,
-  },
-});

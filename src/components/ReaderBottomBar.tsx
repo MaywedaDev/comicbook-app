@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import { View, Text, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 
 interface ReaderBottomBarProps {
@@ -16,72 +16,25 @@ export function ReaderBottomBar({
   onNextChapter,
 }: ReaderBottomBarProps) {
   return (
-    <View style={styles.safeArea}>
-      <View style={styles.container}>
+    <View>
+      <View className="flex-row items-center justify-between px-lg py-[10px]">
         {/* Prev Chapter */}
-        <TouchableOpacity onPress={onPrevChapter} style={styles.prevButton} activeOpacity={0.7}>
+        <TouchableOpacity onPress={onPrevChapter} className="flex-row items-center gap-[4px] py-[10px] px-md" activeOpacity={0.7}>
           <Ionicons name="chevron-back" size={16} color="#FF6A1A" />
-          <Text style={styles.prevText}>PREV CH</Text>
+          <Text className="text-accentPrimary text-[13px] font-bold tracking-[0.5px]">PREV CH</Text>
         </TouchableOpacity>
 
         {/* Page indicator */}
-        <Text style={styles.pageIndicator}>
+        <Text className="text-white/70 text-[13px] font-semibold tracking-[0.3px]">
           PAGE {currentPage}/{totalPages}
         </Text>
 
         {/* Next Chapter */}
-        <TouchableOpacity onPress={onNextChapter} style={styles.nextButton} activeOpacity={0.8}>
-          <Text style={styles.nextText}>NEXT CH</Text>
+        <TouchableOpacity onPress={onNextChapter} className="flex-row items-center gap-[4px] bg-accentPrimary py-[10px] px-xl rounded-[8px]" activeOpacity={0.8}>
+          <Text className="text-white text-[13px] font-bold tracking-[0.5px]">NEXT CH</Text>
           <Ionicons name="chevron-forward" size={16} color="#FFFFFF" />
         </TouchableOpacity>
       </View>
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  safeArea: {
-  },
-  container: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingHorizontal: 16,
-    paddingVertical: 10,
-    
-  },
-  prevButton: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 4,
-    paddingVertical: 10,
-    paddingHorizontal: 12,
-  },
-  prevText: {
-    color: '#FF6A1A',
-    fontSize: 13,
-    fontWeight: '700',
-    letterSpacing: 0.5,
-  },
-  pageIndicator: {
-    color: 'rgba(255,255,255,0.7)',
-    fontSize: 13,
-    fontWeight: '600',
-    letterSpacing: 0.3,
-  },
-  nextButton: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 4,
-    backgroundColor: '#FF6A1A',
-    paddingVertical: 10,
-    paddingHorizontal: 20,
-    borderRadius: 8,
-  },
-  nextText: {
-    color: '#FFFFFF',
-    fontSize: 13,
-    fontWeight: '700',
-    letterSpacing: 0.5,
-  },
-});

@@ -1,6 +1,5 @@
 import React from 'react';
-import { Text, StyleSheet, TouchableOpacity } from 'react-native';
-import { useTheme } from '../theme/ThemeContext';
+import { Text, TouchableOpacity } from 'react-native';
 
 interface GenreChipProps {
   label: string;
@@ -9,45 +8,21 @@ interface GenreChipProps {
 }
 
 export function GenreChip({ label, isSelected = false, onPress }: GenreChipProps) {
-  const { colors } = useTheme();
-
   return (
     <TouchableOpacity
       onPress={onPress}
       activeOpacity={0.7}
-      style={[
-        styles.chip,
-        {
-          backgroundColor: isSelected ? colors.accentPrimary : 'transparent',
-          borderColor: isSelected ? colors.accentPrimary : colors.borderDefault,
-        },
-      ]}
+      className={`rounded-full border-[1.5px] px-lg py-sm mr-sm mb-sm ${
+        isSelected ? 'bg-accentPrimary border-accentPrimary' : 'bg-transparent border-borderDefault'
+      }`}
     >
       <Text
-        style={[
-          styles.label,
-          {
-            color: isSelected ? '#FFFFFF' : colors.textPrimary,
-          },
-        ]}
+        className={`text-[13px] font-semibold ${
+          isSelected ? 'text-[#FFFFFF]' : 'text-textPrimary'
+        }`}
       >
         {label}
       </Text>
     </TouchableOpacity>
   );
 }
-
-const styles = StyleSheet.create({
-  chip: {
-    borderRadius: 999,
-    borderWidth: 1.5,
-    paddingHorizontal: 16,
-    paddingVertical: 8,
-    marginRight: 8,
-    marginBottom: 8,
-  },
-  label: {
-    fontSize: 13,
-    fontWeight: '600',
-  },
-});

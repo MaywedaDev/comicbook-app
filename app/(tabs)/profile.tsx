@@ -3,7 +3,6 @@ import {
   View,
   Text,
   ScrollView,
-  StyleSheet,
   Image,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -19,18 +18,18 @@ export default function ProfileScreen() {
   const [newChapterAlerts, setNewChapterAlerts] = useState(true);
 
   return (
-    <SafeAreaView style={[styles.container, { backgroundColor: colors.bgPrimary }]} edges={['top']}>
-      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
+    <SafeAreaView className="flex-1 bg-bgPrimary" edges={['top']}>
+      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 24 }}>
         {/* Avatar + Info */}
-        <View style={styles.profileHeader}>
-          <View style={[styles.avatarContainer, { borderColor: colors.accentPrimary }]}>
-            <Image source={{ uri: userProfile.avatarUrl }} style={styles.avatar} />
+        <View className="flex-row items-center px-lg pt-lg pb-[24px]">
+          <View className="w-[68px] h-[68px] rounded-[34px] border-[2.5px] border-accentPrimary overflow-hidden">
+            <Image source={{ uri: userProfile.avatarUrl }} className="w-full h-full bg-[#2A2A2A]" />
           </View>
-          <View style={styles.profileInfo}>
-            <Text style={[styles.username, { color: colors.textPrimary }]}>
+          <View className="ml-lg flex-1">
+            <Text className="text-[20px] font-extrabold tracking-[0.5px] text-textPrimary">
               {userProfile.username}
             </Text>
-            <Text style={[styles.membershipText, { color: colors.textSecondary }]}>
+            <Text className="text-[13px] mt-[2px] text-textSecondary">
               Premium Member · Since {userProfile.memberSince}
             </Text>
             <TierBadge tier={userProfile.tier} />
@@ -38,14 +37,14 @@ export default function ProfileScreen() {
         </View>
 
         {/* Stats */}
-        <View style={styles.statsContainer}>
+        <View className="flex-row px-[12px] pb-[24px]">
           <StatBlock value={`${userProfile.stats.comicsRead}`} label="COMICS READ" />
           <StatBlock value={`${userProfile.stats.readingTimeHours}h`} label="READING TIME" />
           <StatBlock value={`${userProfile.stats.streakDays}d`} label="DAY STREAK" />
         </View>
 
         {/* Reading Preferences */}
-        <Text style={[styles.sectionTitle, { color: colors.textPrimary }]}>READING PREFERENCES</Text>
+        <Text className="text-[14px] font-extrabold tracking-[1.2px] uppercase px-lg pt-sm pb-md text-textPrimary">READING PREFERENCES</Text>
 
         <SettingsToggleRow
           icon="moon-outline"
@@ -76,58 +75,3 @@ export default function ProfileScreen() {
     </SafeAreaView>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-  scrollContent: {
-    paddingBottom: 24,
-  },
-  profileHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: 16,
-    paddingTop: 16,
-    paddingBottom: 24,
-  },
-  avatarContainer: {
-    width: 68,
-    height: 68,
-    borderRadius: 34,
-    borderWidth: 2.5,
-    overflow: 'hidden',
-  },
-  avatar: {
-    width: '100%',
-    height: '100%',
-    backgroundColor: '#2A2A2A',
-  },
-  profileInfo: {
-    marginLeft: 16,
-    flex: 1,
-  },
-  username: {
-    fontSize: 20,
-    fontWeight: '800',
-    letterSpacing: 0.5,
-  },
-  membershipText: {
-    fontSize: 13,
-    marginTop: 2,
-  },
-  statsContainer: {
-    flexDirection: 'row',
-    paddingHorizontal: 12,
-    paddingBottom: 24,
-  },
-  sectionTitle: {
-    fontSize: 14,
-    fontWeight: '800',
-    letterSpacing: 1.2,
-    textTransform: 'uppercase',
-    paddingHorizontal: 16,
-    paddingTop: 8,
-    paddingBottom: 12,
-  },
-});

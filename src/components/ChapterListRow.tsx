@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import { View, Text, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../theme/ThemeContext';
 
@@ -16,13 +16,13 @@ export function ChapterListRow({ number, title, publishedAt, isDownloaded, onPre
   const { colors } = useTheme();
 
   return (
-    <TouchableOpacity onPress={onPress} activeOpacity={0.7} style={[styles.container, { borderColor: colors.borderDefault }]}>
-      <View style={styles.numberBadge}>
-        <Text style={styles.numberText}>{number}</Text>
+    <TouchableOpacity onPress={onPress} activeOpacity={0.7} className="flex-row items-center py-[14px] px-lg border-b border-borderDefault">
+      <View className="w-[40px] h-[40px] rounded-[10px] bg-accentPrimary items-center justify-center mr-md">
+        <Text className="text-white text-[14px] font-bold">{number}</Text>
       </View>
-      <View style={styles.content}>
-        <Text style={[styles.title, { color: colors.textPrimary }]} numberOfLines={1}>{title}</Text>
-        <Text style={[styles.date, { color: colors.textSecondary }]}>{publishedAt}</Text>
+      <View className="flex-1">
+        <Text className="text-[14px] font-semibold text-textPrimary" numberOfLines={1}>{title}</Text>
+        <Text className="text-[12px] mt-[2px] text-textSecondary">{publishedAt}</Text>
       </View>
       <TouchableOpacity onPress={onDownloadPress} hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}>
         <Ionicons
@@ -34,38 +34,3 @@ export function ChapterListRow({ number, title, publishedAt, isDownloaded, onPre
     </TouchableOpacity>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingVertical: 14,
-    paddingHorizontal: 16,
-    borderBottomWidth: 1,
-  },
-  numberBadge: {
-    width: 40,
-    height: 40,
-    borderRadius: 10,
-    backgroundColor: '#FF6A1A',
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginRight: 12,
-  },
-  numberText: {
-    color: '#FFFFFF',
-    fontSize: 14,
-    fontWeight: '700',
-  },
-  content: {
-    flex: 1,
-  },
-  title: {
-    fontSize: 14,
-    fontWeight: '600',
-  },
-  date: {
-    fontSize: 12,
-    marginTop: 2,
-  },
-});

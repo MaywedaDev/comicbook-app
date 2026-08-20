@@ -4,7 +4,6 @@ import {
   Text,
   ScrollView,
   FlatList,
-  StyleSheet,
   TouchableOpacity,
   Dimensions,
   RefreshControl,
@@ -53,9 +52,9 @@ export default function HomeScreen() {
   };
 
   return (
-    <SafeAreaView style={[styles.container, { backgroundColor: colors.bgPrimary }]} edges={['top']}>
+    <SafeAreaView className="flex-1 bg-bgPrimary" edges={['top']}>
       {/* Header */}
-      <View style={styles.header}>
+      <View className="flex-row justify-between items-center px-lg py-md">
         <KomikLogo />
         <TouchableOpacity onPress={() => router.push('/search')}>
           <Ionicons name="search-outline" size={24} color={colors.textPrimary} />
@@ -69,20 +68,14 @@ export default function HomeScreen() {
         }
       >
         {/* Featured Today */}
-        <View style={styles.featuredSection}>
-          <View style={styles.featuredHeader}>
-            <Text style={[styles.sectionLabel, { color: colors.textPrimary }]}>FEATURED TODAY</Text>
-            <View style={styles.dotsContainer}>
+        <View className="mt-[4px]">
+          <View className="flex-row justify-between items-center px-lg pb-md">
+            <Text className="text-[14px] font-extrabold tracking-[1.2px] uppercase text-textPrimary">FEATURED TODAY</Text>
+            <View className="flex-row gap-[6px]">
               {featuredItems.map((_, i) => (
                 <View
                   key={i}
-                  style={[
-                    styles.dot,
-                    {
-                      backgroundColor: i === activeSlide ? colors.accentPrimary : colors.textSecondary,
-                      opacity: i === activeSlide ? 1 : 0.4,
-                    },
-                  ]}
+                  className={`w-[7px] h-[7px] rounded-[3.5px] ${i === activeSlide ? 'bg-accentPrimary opacity-100' : 'bg-textSecondary opacity-40'}`}
                 />
               ))}
             </View>
@@ -119,7 +112,7 @@ export default function HomeScreen() {
           data={trendingComics}
           keyExtractor={(item) => item.id}
           showsHorizontalScrollIndicator={false}
-          contentContainerStyle={styles.shelfContent}
+          contentContainerStyle={{ paddingHorizontal: 16 }}
           renderItem={({ item }) => (
             <ComicCoverCard
               title={item.title}
@@ -139,7 +132,7 @@ export default function HomeScreen() {
               data={continueReadingItems}
               keyExtractor={(item) => item.seriesId}
               showsHorizontalScrollIndicator={false}
-              contentContainerStyle={styles.shelfContent}
+              contentContainerStyle={{ paddingHorizontal: 16 }}
               renderItem={({ item }) => (
                 <ContinueReadingCard
                   title={item.title}
@@ -159,44 +152,3 @@ export default function HomeScreen() {
     </SafeAreaView>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-  header: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    paddingHorizontal: 16,
-    paddingVertical: 12,
-  },
-  featuredSection: {
-    marginTop: 4,
-  },
-  featuredHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    paddingHorizontal: 16,
-    paddingBottom: 12,
-  },
-  sectionLabel: {
-    fontSize: 14,
-    fontWeight: '800',
-    letterSpacing: 1.2,
-    textTransform: 'uppercase',
-  },
-  dotsContainer: {
-    flexDirection: 'row',
-    gap: 6,
-  },
-  dot: {
-    width: 7,
-    height: 7,
-    borderRadius: 3.5,
-  },
-  shelfContent: {
-    paddingHorizontal: 16,
-  },
-});

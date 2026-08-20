@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, StyleSheet, TouchableOpacity } from 'react-native';
+import { View, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { BlurView } from 'expo-blur';
 
@@ -55,14 +55,13 @@ export function ReaderToolbar({
   ];
 
   return (
-    <BlurView intensity={60} tint="dark" style={styles.container}>
+    <BlurView intensity={60} tint="dark" className="absolute right-[12px] top-[18%] gap-[6px] z-10 bg-[rgba(15,15,15,0.45)] p-[6px] border border-white/12 rounded-[20px] overflow-hidden">
       {actions.map((action, index) => (
         <TouchableOpacity
           key={`${action.icon}-${index}`}
-          style={[
-            styles.button,
-            action.isActive && styles.activeButton,
-          ]}
+          className={`w-[44px] h-[44px] rounded-[14px] border border-white/10 items-center justify-center ${
+            action.isActive ? 'bg-accentPrimary' : 'bg-[#1e1e1e]'
+          }`}
           onPress={action.onPress}
           activeOpacity={0.7}
         >
@@ -76,32 +75,3 @@ export function ReaderToolbar({
     </BlurView>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    position: 'absolute',
-    right: 12,
-    top: '18%',
-    gap: 6,
-    zIndex: 10,
-    backgroundColor: 'rgba(15, 15, 15, 0.45)',
-    padding: 6,
-    borderColor: 'rgba(255, 255, 255, 0.12)',
-    borderWidth: 1,
-    borderRadius: 20,
-    overflow: 'hidden',
-  },
-  button: {
-    width: 44,
-    height: 44,
-    borderRadius: 14,
-    backgroundColor: '#1e1e1e',
-    borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.10)',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  activeButton: {
-    backgroundColor: '#FF6A1A',
-  },
-});

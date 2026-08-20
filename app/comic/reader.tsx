@@ -1,7 +1,6 @@
 import React, { useState, useCallback, useMemo } from 'react';
 import {
   View,
-  StyleSheet,
   Image,
   Dimensions,
   TouchableWithoutFeedback,
@@ -105,16 +104,14 @@ export default function ReaderScreen() {
   const renderPage = useCallback(
     ({ item }: { item: (typeof pages)[0] }) => (
       <TouchableWithoutFeedback onPress={toggleOverlay}>
-        <View style={styles.pageContainer}>
+        <View style={{ width: SCREEN_WIDTH, height: PAGE_HEIGHT }} className="items-center justify-center overflow-hidden">
           <Image
             source={{ uri: item.imageUrl }}
-            style={[
-              styles.pageImage,
-              {
-                width: SCREEN_WIDTH * (zoomLevel / 100),
-                height: PAGE_HEIGHT * (zoomLevel / 100),
-              },
-            ]}
+            style={{
+              width: SCREEN_WIDTH * (zoomLevel / 100),
+              height: PAGE_HEIGHT * (zoomLevel / 100),
+            }}
+            className="bg-[#1A1A1A]"
             resizeMode="cover"
           />
         </View>
@@ -138,8 +135,8 @@ export default function ReaderScreen() {
   );
 
   return (
-    <GestureHandlerRootView style={styles.root}>
-      <View style={[styles.container, { backgroundColor: '#000000' }]}>
+    <GestureHandlerRootView className="flex-1">
+      <View className="flex-1 bg-[#000000]">
         <StatusBar hidden />
 
         {/* Comic pages — vertical scrolling list */}
@@ -193,7 +190,8 @@ export default function ReaderScreen() {
             <Animated.View
               entering={FadeIn.duration(200)}
               exiting={FadeOut.duration(200)}
-              style={[styles.bottomOverlay, { paddingBottom: insets.bottom, paddingTop: 20 }]}
+              style={{ paddingBottom: insets.bottom, paddingTop: 20 }}
+              className="absolute bottom-0 left-0 right-0 z-10 bg-black/80"
             >
               <ReaderPageSlider
                 currentPage={currentPage}
@@ -213,30 +211,3 @@ export default function ReaderScreen() {
     </GestureHandlerRootView>
   );
 }
-
-const styles = StyleSheet.create({
-  root: {
-    flex: 1,
-  },
-  container: {
-    flex: 1,
-  },
-  pageContainer: {
-    width: SCREEN_WIDTH,
-    height: PAGE_HEIGHT,
-    alignItems: 'center',
-    justifyContent: 'center',
-    overflow: 'hidden',
-  },
-  pageImage: {
-    backgroundColor: '#1A1A1A',
-  },
-  bottomOverlay: {
-    position: 'absolute',
-    bottom: 0,
-    left: 0,
-    right: 0,
-    zIndex: 10,
-    backgroundColor: 'rgba(0, 0, 0, 0.8)',
-  },
-});

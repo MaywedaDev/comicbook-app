@@ -1,4 +1,5 @@
 import React from 'react';
+import '../global.css';
 import { Stack } from 'expo-router';
 import { ThemeProvider, useTheme } from '../src/theme/ThemeContext';
 import { useFonts, Inter_400Regular, Inter_600SemiBold, Inter_700Bold, Inter_800ExtraBold } from '@expo-google-fonts/inter';

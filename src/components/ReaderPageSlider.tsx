@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import { View, Text } from 'react-native';
 import Animated, {
   useSharedValue,
   useAnimatedStyle,
@@ -59,65 +59,25 @@ export function ReaderPageSlider({
   }));
 
   return (
-    <View style={styles.container}>
-      <Text style={styles.pageNumber}>{currentPage}</Text>
-      <View style={[styles.trackContainer, { width: sliderWidth }]}>
+    <View className="flex-row items-center px-lg gap-[12px]">
+      <Text className="text-white/80 text-[13px] font-semibold min-w-[28px] text-center">{currentPage}</Text>
+      <View style={{ width: sliderWidth, height: THUMB_SIZE + 16 }} className="justify-center relative">
         {/* Background track */}
-        <View style={[styles.track, { width: sliderWidth }]} />
+        <View style={{ width: sliderWidth, height: TRACK_HEIGHT, borderRadius: TRACK_HEIGHT / 2 }} className="bg-white/20 absolute" />
         {/* Filled track */}
-        <Animated.View style={[styles.filledTrack, filledStyle]} />
+        <Animated.View style={[{ height: TRACK_HEIGHT, borderRadius: TRACK_HEIGHT / 2 }, filledStyle]} className="bg-accentPrimary absolute" />
         {/* Thumb */}
         <GestureDetector gesture={panGesture}>
-          <Animated.View style={[styles.thumb, thumbStyle]} />
+          <Animated.View
+            style={[
+              { width: THUMB_SIZE, height: THUMB_SIZE, borderRadius: THUMB_SIZE / 2, top: (THUMB_SIZE + 16 - THUMB_SIZE) / 2 },
+              thumbStyle
+            ]}
+            className="bg-white absolute shadow-md shadow-black/30"
+          />
         </GestureDetector>
       </View>
-      <Text style={styles.pageNumber}>{totalPages}</Text>
+      <Text className="text-white/80 text-[13px] font-semibold min-w-[28px] text-center">{totalPages}</Text>
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: 16,
-    gap: 12,
-  },
-  pageNumber: {
-    color: 'rgba(255,255,255,0.8)',
-    fontSize: 13,
-    fontWeight: '600',
-    minWidth: 28,
-    textAlign: 'center',
-  },
-  trackContainer: {
-    height: THUMB_SIZE + 16,
-    justifyContent: 'center',
-    position: 'relative',
-  },
-  track: {
-    height: TRACK_HEIGHT,
-    backgroundColor: 'rgba(255,255,255,0.2)',
-    borderRadius: TRACK_HEIGHT / 2,
-    position: 'absolute',
-  },
-  filledTrack: {
-    height: TRACK_HEIGHT,
-    backgroundColor: '#FF6A1A',
-    borderRadius: TRACK_HEIGHT / 2,
-    position: 'absolute',
-  },
-  thumb: {
-    width: THUMB_SIZE,
-    height: THUMB_SIZE,
-    borderRadius: THUMB_SIZE / 2,
-    backgroundColor: '#FFFFFF',
-    position: 'absolute',
-    top: (THUMB_SIZE + 16 - THUMB_SIZE) / 2,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.3,
-    shadowRadius: 3,
-    elevation: 4,
-  },
-});

@@ -3,7 +3,6 @@ import {
   View,
   Text,
   ScrollView,
-  StyleSheet,
   Image,
   TouchableOpacity,
   Dimensions,
@@ -16,7 +15,7 @@ import { useTheme } from '../../src/theme/ThemeContext';
 import { GenreChip } from '../../src/components/GenreChip';
 import { ChapterListRow } from '../../src/components/ChapterListRow';
 import { PrimaryButton, OutlineButton } from '../../src/components/Buttons';
-import { allComics, chapters } from '../../src/data/mockData';
+import { allComics } from '../../src/data/mockData';
 
 const SCREEN_WIDTH = Dimensions.get('window').width;
 const HEADER_HEIGHT = 300;
@@ -31,7 +30,7 @@ export default function ComicDetailScreen() {
   const comic = allComics.find((c) => c.id === id);
   if (!comic) {
     return (
-      <SafeAreaView style={[styles.container, { backgroundColor: colors.bgPrimary }]}>
+      <SafeAreaView className="flex-1 bg-bgPrimary">
         <Text style={{ color: colors.textPrimary, padding: 20 }}>Comic not found</Text>
       </SafeAreaView>
     );
@@ -49,22 +48,22 @@ export default function ComicDetailScreen() {
   }));
 
   return (
-    <View style={[styles.container, { backgroundColor: colors.bgPrimary }]}>
+    <View className="flex-1 bg-bgPrimary">
       <ScrollView showsVerticalScrollIndicator={false} bounces={false}>
         {/* Header Image */}
-        <View style={styles.headerImage}>
-          <Image source={{ uri: comic.bannerUrl }} style={styles.bannerImage} />
+        <View style={{ width: SCREEN_WIDTH, height: HEADER_HEIGHT }} className="relative">
+          <Image source={{ uri: comic.bannerUrl }} className="w-full h-full bg-[#2A2A2A]" />
           <LinearGradient
             colors={['rgba(0,0,0,0.4)', 'transparent', isDark ? '#0D0D0D' : '#FAF6F0']}
             locations={[0, 0.3, 1]}
-            style={styles.headerGradient}
+            className="absolute inset-0"
           />
           {/* Back Button */}
-          <SafeAreaView style={styles.headerOverlay} edges={['top']}>
-            <TouchableOpacity onPress={() => router.back()} style={styles.headerButton}>
+          <SafeAreaView className="absolute top-0 left-0 right-0 flex-row justify-between px-lg pt-sm" edges={['top']}>
+            <TouchableOpacity onPress={() => router.back()} className="w-[40px] h-[40px] rounded-[20px] bg-black/30 items-center justify-center">
               <Ionicons name="arrow-back" size={24} color="#FFFFFF" />
             </TouchableOpacity>
-            <TouchableOpacity onPress={() => setIsBookmarked(!isBookmarked)} style={styles.headerButton}>
+            <TouchableOpacity onPress={() => setIsBookmarked(!isBookmarked)} className="w-[40px] h-[40px] rounded-[20px] bg-black/30 items-center justify-center">
               <Ionicons
                 name={isBookmarked ? 'bookmark' : 'bookmark-outline'}
                 size={24}
@@ -75,30 +74,30 @@ export default function ComicDetailScreen() {
         </View>
 
         {/* Content */}
-        <View style={styles.content}>
+        <View className="px-lg -mt-[20px]">
           {/* Title */}
-          <Text style={[styles.title, { color: colors.textPrimary }]}>{comic.title.toUpperCase()}</Text>
+          <Text className="text-[24px] font-extrabold tracking-[0.3px] leading-[30px] text-textPrimary">{comic.title.toUpperCase()}</Text>
 
           {/* Author */}
-          <Text style={[styles.author, { color: colors.accentPrimary }]}>
+          <Text className="text-[14px] font-semibold mt-[6px] text-accentPrimary">
             By {comic.author} · {comic.studio}
           </Text>
 
           {/* Rating + Views */}
-          <View style={styles.metaRow}>
-            <View style={styles.ratingContainer}>
+          <View className="flex-row items-center mt-md gap-[20px]">
+            <View className="flex-row items-center">
               <Ionicons name="star" size={16} color={colors.ratingStar} />
-              <Text style={[styles.ratingValue, { color: colors.textPrimary }]}> {comic.ratingAvg}</Text>
-              <Text style={[styles.ratingCount, { color: colors.textSecondary }]}> ({comic.ratingCount.toLocaleString()} votes)</Text>
+              <Text className="text-[15px] font-bold text-textPrimary"> {comic.ratingAvg}</Text>
+              <Text className="text-[13px] text-textSecondary"> ({comic.ratingCount.toLocaleString()} votes)</Text>
             </View>
-            <View style={styles.viewsContainer}>
+            <View className="flex-row items-center">
               <Ionicons name="eye-outline" size={16} color={colors.textSecondary} />
-              <Text style={[styles.viewsText, { color: colors.textSecondary }]}> {comic.viewCount}</Text>
+              <Text className="text-[14px] font-medium text-textSecondary"> {comic.viewCount}</Text>
             </View>
           </View>
 
           {/* Genre Chips */}
-          <View style={styles.genreContainer}>
+          <View className="flex-row flex-wrap mt-[14px]">
             {[...comic.genres, ...(comic.tags ? comic.tags.slice(0, 1) : [])].map((genre) => (
               <GenreChip key={genre} label={genre} />
             ))}
@@ -106,25 +105,25 @@ export default function ComicDetailScreen() {
 
           {/* Synopsis */}
           <Text
-            style={[styles.synopsis, { color: colors.textPrimary }]}
+            className="text-[14px] leading-[21px] mt-[14px] text-textPrimary"
             numberOfLines={showFullSynopsis ? undefined : 3}
           >
             {comic.synopsis}
           </Text>
           {comic.synopsis.length > 120 && (
             <TouchableOpacity onPress={() => setShowFullSynopsis(!showFullSynopsis)}>
-              <Text style={[styles.moreText, { color: colors.accentPrimary }]}>
+              <Text className="text-[14px] font-semibold mt-[4px] text-accentPrimary">
                 {showFullSynopsis ? 'less' : 'more'}
               </Text>
             </TouchableOpacity>
           )}
 
           {/* CTAs */}
-          <View style={styles.ctaRow}>
+          <View className="flex-row mt-[20px] gap-[12px]">
             <PrimaryButton
               title="Read Now"
               icon="book-outline"
-              style={styles.readButton}
+              style={{ flex: 1.2 }}
               onPress={() =>
                 router.push({
                   pathname: '/comic/reader',
@@ -132,15 +131,15 @@ export default function ComicDetailScreen() {
                 })
               }
             />
-            <OutlineButton title="All Chs" icon="download-outline" style={styles.allChsButton} />
+            <OutlineButton title="All Chs" icon="download-outline" style={{ flex: 1 }} />
           </View>
 
           {/* Chapters Header */}
-          <View style={styles.chaptersHeader}>
-            <Text style={[styles.chaptersTitle, { color: colors.textPrimary }]}>
+          <View className="flex-row justify-between items-center mt-[28px] mb-sm">
+            <Text className="text-[14px] font-extrabold tracking-[1px] text-textPrimary">
               CHAPTERS ({comic.chapterCount})
             </Text>
-            <Text style={[styles.sortText, { color: colors.textSecondary }]}>RECENT FIRST</Text>
+            <Text className="text-[12px] font-semibold tracking-[0.5px] text-textSecondary">RECENT FIRST</Text>
           </View>
 
           {/* Chapter List */}
@@ -160,127 +159,3 @@ export default function ComicDetailScreen() {
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-  headerImage: {
-    width: SCREEN_WIDTH,
-    height: HEADER_HEIGHT,
-    position: 'relative',
-  },
-  bannerImage: {
-    width: '100%',
-    height: '100%',
-    backgroundColor: '#2A2A2A',
-  },
-  headerGradient: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-  },
-  headerOverlay: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    paddingHorizontal: 16,
-    paddingTop: 8,
-  },
-  headerButton: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    backgroundColor: 'rgba(0,0,0,0.3)',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  content: {
-    paddingHorizontal: 16,
-    marginTop: -20,
-  },
-  title: {
-    fontSize: 24,
-    fontWeight: '800',
-    letterSpacing: 0.3,
-    lineHeight: 30,
-  },
-  author: {
-    fontSize: 14,
-    fontWeight: '600',
-    marginTop: 6,
-  },
-  metaRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginTop: 12,
-    gap: 20,
-  },
-  ratingContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  ratingValue: {
-    fontSize: 15,
-    fontWeight: '700',
-  },
-  ratingCount: {
-    fontSize: 13,
-  },
-  viewsContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  viewsText: {
-    fontSize: 14,
-    fontWeight: '500',
-  },
-  genreContainer: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    marginTop: 14,
-  },
-  synopsis: {
-    fontSize: 14,
-    lineHeight: 21,
-    marginTop: 14,
-  },
-  moreText: {
-    fontSize: 14,
-    fontWeight: '600',
-    marginTop: 4,
-  },
-  ctaRow: {
-    flexDirection: 'row',
-    marginTop: 20,
-    gap: 12,
-  },
-  readButton: {
-    flex: 1.2,
-  },
-  allChsButton: {
-    flex: 1,
-  },
-  chaptersHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginTop: 28,
-    marginBottom: 8,
-  },
-  chaptersTitle: {
-    fontSize: 14,
-    fontWeight: '800',
-    letterSpacing: 1,
-  },
-  sortText: {
-    fontSize: 12,
-    fontWeight: '600',
-    letterSpacing: 0.5,
-  },
-});

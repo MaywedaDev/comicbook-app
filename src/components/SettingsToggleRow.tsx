@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, StyleSheet, Switch } from 'react-native';
+import { View, Text, Switch } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../theme/ThemeContext';
 
@@ -15,11 +15,11 @@ export function SettingsToggleRow({ icon, label, value, onToggle, trailingText }
   const { colors } = useTheme();
 
   return (
-    <View style={[styles.container, { borderColor: colors.borderDefault }]}>
-      <Ionicons name={icon} size={22} color={colors.textSecondary} style={styles.icon} />
-      <Text style={[styles.label, { color: colors.textPrimary }]}>{label}</Text>
+    <View className="flex-row items-center px-lg py-lg border-b border-borderDefault">
+      <Ionicons name={icon} size={22} color={colors.textSecondary} className="mr-[14px]" />
+      <Text className="flex-1 text-[15px] font-medium text-textPrimary">{label}</Text>
       {trailingText ? (
-        <Text style={[styles.trailingText, { color: colors.textSecondary }]}>{trailingText}</Text>
+        <Text className="text-[14px] font-medium text-textSecondary">{trailingText}</Text>
       ) : (
         <Switch
           value={value}
@@ -32,25 +32,3 @@ export function SettingsToggleRow({ icon, label, value, onToggle, trailingText }
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: 16,
-    paddingVertical: 16,
-    borderBottomWidth: 1,
-  },
-  icon: {
-    marginRight: 14,
-  },
-  label: {
-    flex: 1,
-    fontSize: 15,
-    fontWeight: '500',
-  },
-  trailingText: {
-    fontSize: 14,
-    fontWeight: '500',
-  },
-});

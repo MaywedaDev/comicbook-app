@@ -1,51 +1,19 @@
 import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
-import { useTheme } from '../theme/ThemeContext';
+import { View, Text } from 'react-native';
 
 interface KomikLogoProps {
   title?: string;
 }
 
 export function KomikLogo({ title }: KomikLogoProps) {
-  const { colors } = useTheme();
-
   return (
-    <View style={styles.container}>
-      <View style={styles.iconBox}>
-        <Text style={styles.iconText}>K</Text>
+    <View className="flex-row items-center gap-[8px]">
+      <View className="w-[32px] h-[32px] rounded-[8px] bg-accentPrimary items-center justify-center">
+        <Text className="text-white text-[18px] font-extrabold">K</Text>
       </View>
-      {title ? (
-        <Text style={[styles.title, { color: colors.textPrimary }]}>{title}</Text>
-      ) : (
-        <Text style={[styles.title, { color: colors.textPrimary }]}>KOMIK</Text>
-      )}
+      <Text className="text-[20px] font-extrabold tracking-[1px] text-textPrimary">
+        {title || 'KOMIK'}
+      </Text>
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
-  iconBox: {
-    width: 32,
-    height: 32,
-    borderRadius: 8,
-    backgroundColor: '#FF6A1A',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  iconText: {
-    color: '#FFFFFF',
-    fontSize: 18,
-    fontWeight: '800',
-  },
-  title: {
-    fontSize: 20,
-    fontWeight: '800',
-    letterSpacing: 1,
-  },
-});

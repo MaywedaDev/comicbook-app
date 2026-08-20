@@ -1,9 +1,7 @@
 import React from 'react';
 import {
   View,
-  Text,
   ScrollView,
-  StyleSheet,
   TouchableOpacity,
   Dimensions,
 } from 'react-native';
@@ -24,18 +22,18 @@ export default function CategoriesScreen() {
   const router = useRouter();
 
   return (
-    <SafeAreaView style={[styles.container, { backgroundColor: colors.bgPrimary }]} edges={['top']}>
+    <SafeAreaView className="flex-1 bg-bgPrimary" edges={['top']}>
       {/* Header */}
-      <View style={styles.header}>
+      <View className="flex-row justify-between items-center px-lg py-md">
         <KomikLogo title="CATEGORIES" />
         <TouchableOpacity>
           <Ionicons name="search-outline" size={24} color={colors.textPrimary} />
         </TouchableOpacity>
       </View>
 
-      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
+      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingTop: 8 }}>
         {/* Category Grid */}
-        <View style={styles.gridContainer}>
+        <View className="flex-row flex-wrap px-lg justify-between">
           {categories.map((cat) => (
             <CategoryTile
               key={cat.id}
@@ -49,7 +47,7 @@ export default function CategoriesScreen() {
 
         {/* Hot Search Tags */}
         <SectionHeader title="Hot Search Tags" />
-        <View style={styles.tagContainer}>
+        <View className="flex-row flex-wrap px-lg">
           {hotSearchTags.map((tag) => (
             <HashtagChip key={tag} tag={tag} onPress={() => {}} />
           ))}
@@ -60,30 +58,3 @@ export default function CategoriesScreen() {
     </SafeAreaView>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-  header: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    paddingHorizontal: 16,
-    paddingVertical: 12,
-  },
-  scrollContent: {
-    paddingTop: 8,
-  },
-  gridContainer: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    paddingHorizontal: 16,
-    justifyContent: 'space-between',
-  },
-  tagContainer: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    paddingHorizontal: 16,
-  },
-});

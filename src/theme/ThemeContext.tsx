@@ -1,5 +1,6 @@
-import React, { createContext, useContext, useState, useEffect, useMemo, useCallback } from 'react';
+import React, { createContext, useContext, useEffect, useMemo } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { useColorScheme } from 'nativewind';
 import { Colors, type ThemeColors } from './tokens';
 
 type ThemeMode = 'dark' | 'light';
@@ -23,33 +24,32 @@ const ThemeContext = createContext<ThemeContextType>({
 const THEME_STORAGE_KEY = '@komik_theme';
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [mode, setMode] = useState<ThemeMode>('dark');
+  const { colorScheme, setColorScheme, toggleColorScheme } = useColorScheme();
+  const mode: ThemeMode = colorScheme === 'dark' ? 'dark' : 'light';
 
   useEffect(() => {
     AsyncStorage.getItem(THEME_STORAGE_KEY).then((saved) => {
       if (saved === 'light' || saved === 'dark') {
-        setMode(saved);
+        setColorScheme(saved);
       }
     });
-  }, []);
+  }, [setColorScheme]);
 
-  const toggleTheme = useCallback(() => {
-    setMode((prev) => {
-      const next = prev === 'dark' ? 'light' : 'dark';
-      AsyncStorage.setItem(THEME_STORAGE_KEY, next);
-      return next;
-    });
-  }, []);
+  const toggleTheme = () => {
+    const next = mode === 'dark' ? 'light' : 'dark';
+    setColorScheme(next);
+    AsyncStorage.setItem(THEME_STORAGE_KEY, next);
+  };
 
-  const setTheme = useCallback((newMode: ThemeMode) => {
-    setMode(newMode);
+  const setTheme = (newMode: ThemeMode) => {
+    setColorScheme(newMode);
     AsyncStorage.setItem(THEME_STORAGE_KEY, newMode);
-  }, []);
+  };
 
   const value = useMemo(
     () => ({
       mode,
-      colors: Colors[mode],
+      colors: Colors[mode] as ThemeColors,
       toggleTheme,
       setTheme,
       isDark: mode === 'dark',
