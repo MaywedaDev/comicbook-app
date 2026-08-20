@@ -70,3 +70,9 @@ export interface ContinueReadingItem {
   currentChapter: number;
   progress: number;
 }
+
+export interface ReaderPage {
+  pageNumber: number;
+  imageUrl: string;
+  chapterId: string;
+}

@@ -121,7 +121,17 @@ export default function ComicDetailScreen() {
 
           {/* CTAs */}
           <View style={styles.ctaRow}>
-            <PrimaryButton title="Read Now" icon="book-outline" style={styles.readButton} />
+            <PrimaryButton
+              title="Read Now"
+              icon="book-outline"
+              style={styles.readButton}
+              onPress={() =>
+                router.push({
+                  pathname: '/comic/reader',
+                  params: { seriesId: comic.id, chapter: '1' },
+                })
+              }
+            />
             <OutlineButton title="All Chs" icon="download-outline" style={styles.allChsButton} />
           </View>
 

@@ -350,3 +350,23 @@ export function getSeriesById(id: string): Series | undefined {
 export function getChaptersForSeries(seriesId: string): Chapter[] {
   return chapters.filter((c) => c.seriesId === seriesId);
 }
+
+export function getReaderPages(seriesId: string, chapterNumber: number): { pages: { pageNumber: number; imageUrl: string; chapterId: string }[]; totalPages: number } {
+  const series = allComics.find((c) => c.id === seriesId);
+  const totalPages = 20 + Math.floor(Math.abs(hashCode(seriesId + chapterNumber)) % 15);
+  const pages = Array.from({ length: totalPages }, (_, i) => ({
+    pageNumber: i + 1,
+    imageUrl: `${PLACEHOLDER}/${seriesId}-ch${chapterNumber}-p${i + 1}/800/1200`,
+    chapterId: `${seriesId}-ch-${chapterNumber}`,
+  }));
+  return { pages, totalPages };
+}
+
+function hashCode(str: string): number {
+  let hash = 0;
+  for (let i = 0; i < str.length; i++) {
+    hash = ((hash << 5) - hash) + str.charCodeAt(i);
+    hash |= 0;
+  }
+  return hash;
+}

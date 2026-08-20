@@ -17,6 +17,7 @@ function RootStack() {
       <Stack screenOptions={{ headerShown: false }}>
         <Stack.Screen name="(tabs)" />
         <Stack.Screen name="comic/[id]" options={{ presentation: 'card' }} />
+        <Stack.Screen name="comic/reader" options={{ presentation: 'fullScreenModal' }} />
         <Stack.Screen name="categories" options={{ presentation: 'card' }} />
       </Stack>
     </>
