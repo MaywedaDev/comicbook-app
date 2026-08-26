@@ -4,8 +4,8 @@ export interface Series {
   author: string;
   studio: string;
   synopsis: string;
-  coverUrl: string;
-  bannerUrl: string;
+  coverUrl: string | number;
+  bannerUrl: string | number;
   genres: string[];
   tags: string[];
   ratingAvg: number;
@@ -66,7 +66,7 @@ export interface PopularSearch {
 export interface ContinueReadingItem {
   seriesId: string;
   title: string;
-  coverUrl: string;
+  coverUrl: string | number;
   currentChapter: number;
   progress: number;
 }

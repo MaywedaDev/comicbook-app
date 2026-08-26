@@ -52,7 +52,7 @@ export default function ComicDetailScreen() {
       <ScrollView showsVerticalScrollIndicator={false} bounces={false}>
         {/* Header Image */}
         <View style={{ width: SCREEN_WIDTH, height: HEADER_HEIGHT }} className="relative">
-          <Image source={{ uri: comic.bannerUrl }} className="w-full h-full bg-[#2A2A2A]" />
+          <Image source={typeof comic.bannerUrl === 'number' ? comic.bannerUrl : { uri: comic.bannerUrl }} className="w-full h-full bg-[#2A2A2A]" />
           <LinearGradient
             colors={['rgba(0,0,0,0.4)', 'transparent', isDark ? '#0D0D0D' : '#FAF6F0']}
             locations={[0, 0.3, 1]}

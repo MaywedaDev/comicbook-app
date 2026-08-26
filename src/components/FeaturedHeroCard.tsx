@@ -9,7 +9,7 @@ const HERO_HEIGHT = HERO_WIDTH * 0.6;
 
 interface FeaturedHeroCardProps {
   title: string;
-  imageUrl: string;
+  imageUrl: string | number;
   badge?: string;
   chapterCount: number;
   genre: string;
@@ -23,7 +23,7 @@ export function FeaturedHeroCard({ title, imageUrl, badge, chapterCount, genre, 
   return (
     <TouchableOpacity onPress={onPress} activeOpacity={0.9} style={{ width: HERO_WIDTH, height: HERO_HEIGHT }} className="rounded-[16px] overflow-hidden border-2 border-accentPrimary mx-lg">
       <View className="flex-1 relative">
-        <Image source={{ uri: imageUrl }} className="w-full h-full bg-[#2A2A2A]" />
+        <Image source={typeof imageUrl === 'number' ? imageUrl : { uri: imageUrl }} className="w-full h-full bg-[#2A2A2A]" />
         <LinearGradient
           colors={['transparent', 'rgba(0,0,0,0.85)']}
           className="absolute bottom-0 left-0 right-0 h-[70%]"

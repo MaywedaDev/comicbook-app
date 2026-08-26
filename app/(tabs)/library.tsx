@@ -93,7 +93,7 @@ export default function LibraryScreen() {
         {/* Active Reading Card */}
         {activeReading && (
           <View className="flex-row items-center mx-lg mb-lg py-[10px] px-md border border-borderDefault rounded-[14px]">
-            <Image source={{ uri: activeReading.coverUrl }} className="w-[44px] h-[44px] rounded-[10px] bg-[#2A2A2A]" />
+            <Image source={typeof activeReading.coverUrl === 'number' ? activeReading.coverUrl : { uri: activeReading.coverUrl }} className="w-[44px] h-[44px] rounded-[10px] bg-[#2A2A2A]" />
             <View className="flex-1 ml-md">
               <Text className="text-[13px] font-semibold text-textPrimary" numberOfLines={1}>
                 {activeReading.title} · Chapter {activeReading.currentChapter}

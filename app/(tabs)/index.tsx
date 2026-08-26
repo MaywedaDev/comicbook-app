@@ -35,7 +35,7 @@ export default function HomeScreen() {
     const interval = setInterval(() => {
       setActiveSlide((prev) => {
         const next = (prev + 1) % featuredItems.length;
-        scrollRef.current?.scrollTo({ x: next * (SCREEN_WIDTH - 32), animated: true });
+        scrollRef.current?.scrollTo({ x: next * (SCREEN_WIDTH), animated: true });
         return next;
       });
     }, 5000);

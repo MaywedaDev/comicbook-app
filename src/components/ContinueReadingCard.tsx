@@ -7,7 +7,7 @@ const CARD_WIDTH = Dimensions.get('window').width * 0.38;
 
 interface ContinueReadingCardProps {
   title: string;
-  coverUrl: string;
+  coverUrl: string | number;
   currentChapter: number;
   progress: number;
   onPress?: () => void;
@@ -19,7 +19,7 @@ export function ContinueReadingCard({ title, coverUrl, currentChapter, progress,
   return (
     <TouchableOpacity onPress={onPress} activeOpacity={0.8} style={{ width: CARD_WIDTH }} className="mr-md">
       <View className="w-full aspect-[2/3] rounded-[12px] overflow-hidden border border-transparent dark:border-borderDefault relative">
-        <Image source={{ uri: coverUrl }} className="w-full h-full bg-[#2A2A2A]" />
+        <Image source={typeof coverUrl === 'number' ? coverUrl : { uri: coverUrl }} className="w-full h-full bg-[#2A2A2A]" />
         <View className="absolute bottom-0 left-0 right-0 h-[4px] bg-black/50">
           <View style={{ width: `${progress}%` }} className="h-full bg-accentPrimary" />
         </View>
