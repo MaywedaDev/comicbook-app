@@ -20,6 +20,9 @@ function RootStack() {
         <Stack.Screen name="comic/[id]" options={{ presentation: 'card' }} />
         <Stack.Screen name="comic/reader" options={{ presentation: 'fullScreenModal' }} />
         <Stack.Screen name="categories" options={{ presentation: 'card' }} />
+        <Stack.Screen name="signup" options={{ presentation: 'card' }} />
+        <Stack.Screen name="login" options={{ presentation: 'card' }} />
+        <Stack.Screen name="edit-profile" options={{ presentation: 'card' }} />
         <Stack.Screen name="+not-found" />
       </Stack>
     </>

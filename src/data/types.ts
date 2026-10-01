@@ -36,6 +36,8 @@ export interface Category {
 export interface UserProfile {
   id: string;
   username: string;
+  email?: string;
+  bio?: string;
   avatarUrl: string;
   tier: string;
   memberSince: string;

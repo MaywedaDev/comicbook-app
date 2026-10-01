@@ -324,6 +324,8 @@ export const genreFilters = [
 export const userProfile: UserProfile = {
   id: 'user-1',
   username: 'OTAKU_SENSEI',
+  email: 'otaku_sensei@komik.app',
+  bio: '',
   avatarUrl: `${PLACEHOLDER}/avatar/200/200`,
   tier: 'GOLD TIER',
   memberSince: '2022',
