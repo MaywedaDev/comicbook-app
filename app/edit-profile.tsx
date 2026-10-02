@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   View,
   Text,
@@ -16,6 +16,9 @@ import { useTheme } from '../src/theme/ThemeContext';
 import { FormInput } from '../src/components/FormInput';
 import { useUserStore } from '../src/store/userStore';
 
+export const DEFAULT_AVATAR =
+  'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&auto=format&fit=crop&q=80';
+
 const AVATAR_OPTIONS = [
   'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&auto=format&fit=crop&q=80',
   'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=400&auto=format&fit=crop&q=80',
@@ -26,47 +29,84 @@ const AVATAR_OPTIONS = [
 export default function EditProfileScreen() {
   const router = useRouter();
   const { colors, isDark } = useTheme();
+  const user = useUserStore((state) => state.user);
   const profile = useUserStore((state) => state.profile);
-  const updateProfile = useUserStore((state) => state.updateProfile);
+  const isAuthenticated = useUserStore((state) => state.isAuthenticated);
+  const updateProfileBackend = useUserStore((state) => state.updateProfileBackend);
 
-  const [displayName, setDisplayName] = useState(profile?.username || '');
-  const [bio, setBio] = useState(profile?.bio || '');
-  const [avatarUrl, setAvatarUrl] = useState(profile?.avatarUrl || AVATAR_OPTIONS[0]);
+  const initialFirstName =
+    user?.profile?.first_name ||
+    (profile?.username ? profile.username.split(' ')[0] : '');
+  const initialLastName =
+    user?.profile?.last_name ||
+    (profile?.username ? profile.username.split(' ').slice(1).join(' ') : '');
+  const initialBio = user?.profile?.bio || profile?.bio || '';
+  const rawAvatar = user?.profile?.avatar_url || profile?.avatarUrl;
+  const initialAvatar = rawAvatar && rawAvatar.trim().length > 0 ? rawAvatar : DEFAULT_AVATAR;
+
+  const [firstName, setFirstName] = useState(initialFirstName);
+  const [lastName, setLastName] = useState(initialLastName);
+  const [bio, setBio] = useState(initialBio);
+  const [avatarUrl, setAvatarUrl] = useState(initialAvatar);
   const [isSaving, setIsSaving] = useState(false);
 
-  React.useEffect(() => {
-    if (!profile) {
+  useEffect(() => {
+    if (!isAuthenticated && !profile && !user) {
       router.replace('/login');
     }
-  }, [profile, router]);
+  }, [isAuthenticated, profile, user, router]);
 
-  if (!profile) {
+  if (!isAuthenticated && !profile && !user) {
     return null;
   }
 
-  const handleSave = () => {
-    if (!displayName.trim()) {
-      Alert.alert('Required Field', 'Display name cannot be empty.');
+  const displayAvatar = avatarUrl && avatarUrl.trim().length > 0 ? avatarUrl : DEFAULT_AVATAR;
+
+  const handleSave = async () => {
+    const cleanFirstName = firstName.trim();
+    const cleanLastName = lastName.trim();
+
+    if (!cleanFirstName) {
+      Alert.alert('Required Field', 'Please enter your first name.');
+      return;
+    }
+    if (cleanFirstName.length < 3) {
+      Alert.alert('Invalid Name', 'First name must be at least 3 characters.');
+      return;
+    }
+    if (!cleanLastName) {
+      Alert.alert('Required Field', 'Please enter your last name.');
+      return;
+    }
+    if (cleanLastName.length < 3) {
+      Alert.alert('Invalid Name', 'Last name must be at least 3 characters.');
       return;
     }
 
     setIsSaving(true);
-    setTimeout(() => {
-      updateProfile({
-        username: displayName.trim(),
+    try {
+      await updateProfileBackend({
+        first_name: cleanFirstName,
+        last_name: cleanLastName,
         bio: bio.trim(),
-        avatarUrl,
+        avatar_url: displayAvatar.trim(),
       });
-      setIsSaving(false);
+
       Alert.alert('Success', 'Profile updated successfully!', [
         { text: 'OK', onPress: () => router.back() },
       ]);
-    }, 300);
+    } catch (error: any) {
+      Alert.alert(
+        'Update Failed',
+        error.message || 'Unable to update profile. Please try again.'
+      );
+    } finally {
+      setIsSaving(false);
+    }
   };
 
   const handleChangePhoto = () => {
-    // Cycle to next avatar preset or prompt user
-    const currentIndex = AVATAR_OPTIONS.indexOf(avatarUrl);
+    const currentIndex = AVATAR_OPTIONS.indexOf(displayAvatar);
     const nextIndex = (currentIndex + 1) % AVATAR_OPTIONS.length;
     setAvatarUrl(AVATAR_OPTIONS[nextIndex]);
   };
@@ -99,12 +139,12 @@ export default function EditProfileScreen() {
           contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 20, paddingBottom: 24 }}
           keyboardShouldPersistTaps="handled"
         >
-          {/* Profile Photo Editor */}
+          {/* Profile Photo Editor with Fallback Dummy Avatar */}
           <View className="items-center py-[16px] mb-[20px]">
             <View className="relative">
               <View className="w-[100px] h-[100px] rounded-full border-[2.5px] border-accentPrimary overflow-hidden">
                 <Image
-                  source={{ uri: avatarUrl }}
+                  source={{ uri: displayAvatar }}
                   className="w-full h-full bg-[#2A2A2A]"
                 />
               </View>
@@ -129,13 +169,27 @@ export default function EditProfileScreen() {
               PROFILE INFORMATION
             </Text>
 
-            <FormInput
-              label="Display name"
-              value={displayName}
-              onChangeText={setDisplayName}
-              helperText="This is how you appear on KOMIK."
-              autoCapitalize="words"
-            />
+            {/* First and Last Name */}
+            <View className="flex-row gap-[12px]">
+              <View className="flex-1">
+                <FormInput
+                  label="First name"
+                  value={firstName}
+                  onChangeText={setFirstName}
+                  placeholder="First name"
+                  autoCapitalize="words"
+                />
+              </View>
+              <View className="flex-1">
+                <FormInput
+                  label="Last name"
+                  value={lastName}
+                  onChangeText={setLastName}
+                  placeholder="Last name"
+                  autoCapitalize="words"
+                />
+              </View>
+            </View>
 
             <FormInput
               label="Bio"
@@ -165,10 +219,10 @@ export default function EditProfileScreen() {
             >
               <View>
                 <Text className="text-[14px] font-bold text-textPrimary">
-                  {profile.isPremium ? 'Premium Member' : 'Free Member'}
+                  {profile?.isPremium ? 'Premium Member' : 'Free Member'}
                 </Text>
                 <Text className="text-[12px] text-textSecondary mt-[2px]">
-                  Since {profile.memberSince}
+                  Since {profile?.memberSince || new Date().getFullYear().toString()}
                 </Text>
               </View>
 
@@ -180,7 +234,7 @@ export default function EditProfileScreen() {
                 }}
               >
                 <Text className="text-[10px] font-extrabold text-accentPrimary">
-                  {profile.tier}
+                  {profile?.tier || 'FREE TIER'}
                 </Text>
               </View>
             </View>
@@ -192,7 +246,7 @@ export default function EditProfileScreen() {
           className="px-[20px] pt-[16px] pb-[16px] border-t"
           style={{
             borderColor: isDark ? '#2A2A30' : '#E5DDD0',
-            backgroundColor: isDark ? colors.bgPrimary : colors.bgPrimary,
+            backgroundColor: colors.bgPrimary,
           }}
         >
           <TouchableOpacity

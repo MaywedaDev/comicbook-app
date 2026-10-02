@@ -26,8 +26,9 @@ export default function LoginScreen() {
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
 
-  const handleLogin = () => {
-    if (!email.trim() || !email.includes('@')) {
+  const handleLogin = async () => {
+    const cleanEmail = email.trim();
+    if (!cleanEmail || !cleanEmail.includes('@')) {
       Alert.alert('Invalid Email', 'Please enter your registered email address.');
       return;
     }
@@ -37,11 +38,17 @@ export default function LoginScreen() {
     }
 
     setLoading(true);
-    setTimeout(() => {
-      login(email.trim());
-      setLoading(false);
+    try {
+      await login({
+        email: cleanEmail,
+        password,
+      });
       router.replace('/(tabs)');
-    }, 400);
+    } catch (error: any) {
+      Alert.alert('Login Failed', error.message || 'Invalid email or password. Please try again.');
+    } finally {
+      setLoading(false);
+    }
   };
 
   const handleForgotPassword = () => {

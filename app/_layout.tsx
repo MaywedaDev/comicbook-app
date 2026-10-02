@@ -6,6 +6,7 @@ import { useFonts, Inter_400Regular, Inter_600SemiBold, Inter_700Bold, Inter_800
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import * as SplashScreen from 'expo-splash-screen';
+import { useUserStore } from '../src/store/userStore';
 
 SplashScreen.preventAutoHideAsync();
 
@@ -36,6 +37,12 @@ export default function RootLayout() {
     Inter_700Bold,
     Inter_800ExtraBold,
   });
+  const refreshSession = useUserStore((state) => state.refreshSession);
+
+  React.useEffect(() => {
+    // Attempt session refresh on initial load using stored refresh_token
+    refreshSession().catch(() => {});
+  }, [refreshSession]);
 
   React.useEffect(() => {
     if (fontsLoaded) {
