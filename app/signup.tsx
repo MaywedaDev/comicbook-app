@@ -22,17 +22,34 @@ export default function SignupScreen() {
   const { colors, isDark } = useTheme();
   const signup = useUserStore((state) => state.signup);
 
-  const [username, setUsername] = useState('');
+  const [firstName, setFirstName] = useState('');
+  const [lastName, setLastName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
 
-  const handleSignup = () => {
-    if (!username.trim()) {
-      Alert.alert('Required Field', 'Please choose a username.');
+  const handleSignup = async () => {
+    const cleanFirstName = firstName.trim();
+    const cleanLastName = lastName.trim();
+    const cleanEmail = email.trim();
+
+    if (!cleanFirstName) {
+      Alert.alert('Required Field', 'Please enter your first name.');
       return;
     }
-    if (!email.trim() || !email.includes('@')) {
+    if (cleanFirstName.length < 3) {
+      Alert.alert('Invalid Name', 'First name must be at least 3 characters.');
+      return;
+    }
+    if (!cleanLastName) {
+      Alert.alert('Required Field', 'Please enter your last name.');
+      return;
+    }
+    if (cleanLastName.length < 3) {
+      Alert.alert('Invalid Name', 'Last name must be at least 3 characters.');
+      return;
+    }
+    if (!cleanEmail || !cleanEmail.includes('@')) {
       Alert.alert('Invalid Email', 'Please enter a valid email address.');
       return;
     }
@@ -42,11 +59,19 @@ export default function SignupScreen() {
     }
 
     setLoading(true);
-    setTimeout(() => {
-      signup(username.trim(), email.trim());
-      setLoading(false);
+    try {
+      await signup({
+        first_name: cleanFirstName,
+        last_name: cleanLastName,
+        email: cleanEmail,
+        password,
+      });
       router.replace('/(tabs)');
-    }, 400);
+    } catch (error: any) {
+      Alert.alert('Signup Failed', error.message || 'Unable to create account. Please try again.');
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -90,15 +115,28 @@ export default function SignupScreen() {
             </Text>
           </View>
 
-          {/* Fields */}
-          <FormInput
-            label="Username"
-            leadingIcon="person-outline"
-            placeholder="Choose your reader name"
-            value={username}
-            onChangeText={setUsername}
-            autoCapitalize="none"
-          />
+          {/* Name Fields (First & Last Name) */}
+          <View className="flex-row gap-[12px]">
+            <View className="flex-1">
+              <FormInput
+                label="First name"
+                leadingIcon="person-outline"
+                placeholder="First name"
+                value={firstName}
+                onChangeText={setFirstName}
+                autoCapitalize="words"
+              />
+            </View>
+            <View className="flex-1">
+              <FormInput
+                label="Last name"
+                placeholder="Last name"
+                value={lastName}
+                onChangeText={setLastName}
+                autoCapitalize="words"
+              />
+            </View>
+          </View>
 
           <FormInput
             label="Email address"

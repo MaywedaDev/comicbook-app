@@ -29,10 +29,20 @@ export default function EditProfileScreen() {
   const profile = useUserStore((state) => state.profile);
   const updateProfile = useUserStore((state) => state.updateProfile);
 
-  const [displayName, setDisplayName] = useState(profile.username);
-  const [bio, setBio] = useState(profile.bio || '');
-  const [avatarUrl, setAvatarUrl] = useState(profile.avatarUrl);
+  const [displayName, setDisplayName] = useState(profile?.username || '');
+  const [bio, setBio] = useState(profile?.bio || '');
+  const [avatarUrl, setAvatarUrl] = useState(profile?.avatarUrl || AVATAR_OPTIONS[0]);
   const [isSaving, setIsSaving] = useState(false);
+
+  React.useEffect(() => {
+    if (!profile) {
+      router.replace('/login');
+    }
+  }, [profile, router]);
+
+  if (!profile) {
+    return null;
+  }
 
   const handleSave = () => {
     if (!displayName.trim()) {
